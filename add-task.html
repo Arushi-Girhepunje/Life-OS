@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LifeOS - Add Task</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #e8eaff, #f8f9ff);
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+        }
+
+        .task-card {
+            max-width: 750px;
+            margin: 50px auto;
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 10px 35px rgba(70,70,150,0.15);
+            animation: fadeIn 0.8s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h2 {
+            color: #6255df;
+            font-weight: bold;
+        }
+
+        .form-control, .form-select {
+            padding: 12px;
+            border-radius: 9px;
+            transition: 0.3s;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: #7568ee;
+            box-shadow: 0 0 10px #d1ccff;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #6255df, #9588ff);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 15px #aaa0ff;
+            color: white;
+        }
+
+        .back-btn {
+            color: #6255df;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back-btn:hover {
+            color: #3427a8;
+        }
+
+        .cancel-btn {
+            padding: 12px 25px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="task-card">
+
+        <a href="index.html" class="back-btn">
+            ← Back to Calendar
+        </a>
+
+        <div class="text-center mt-4 mb-4">
+            <h2>✨ Add New Task</h2>
+            <p class="text-muted">
+                Plan your day and stay productive!
+            </p>
+        </div>
+
+        <form action="#" method="post">
+
+            <!-- Task Name -->
+            <div class="mb-3">
+                <label class="form-label">Task Name</label>
+                <input type="text"
+                       class="form-control"
+                       name="task_name"
+                       placeholder="Enter task name"
+                       required>
+            </div>
+
+            <!-- Description -->
+            <div class="mb-3">
+                <label class="form-label">Task Description</label>
+                <textarea class="form-control"
+                          name="description"
+                          rows="3"
+                          placeholder="Write task details"></textarea>
+            </div>
+
+            <div class="row">
+
+                <!-- Date -->
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Select Date</label>
+                    <input type="date"
+                           class="form-control"
+                           name="task_date"
+                           required>
+                </div>
+
+                <!-- Category -->
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Category</label>
+                    <select class="form-select" name="category">
+                        <option value="">Select Category</option>
+                        <option>Study</option>
+                        <option>Personal</option>
+                        <option>Work</option>
+                        <option>Health</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <!-- Start Time -->
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Start Time</label>
+                    <input type="time"
+                           class="form-control"
+                           name="start_time">
+                </div>
+
+                <!-- End Time -->
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">End Time</label>
+                    <input type="time"
+                           class="form-control"
+                           name="end_time">
+                </div>
+
+                <!-- Priority -->
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Priority</label>
+                    <select class="form-select" name="priority">
+                        <option>Low</option>
+                        <option>Medium</option>
+                        <option>High</option>
+                    </select>
+                </div>
+
+                <!-- Status -->
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Task Status</label>
+                    <select class="form-select" name="status">
+                        <option>Pending</option>
+                        <option>In Progress</option>
+                        <option>Completed</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <!-- Buttons -->
+            <div class="d-flex gap-2 mt-4">
+
+                <button type="submit" class="submit-btn">
+                    + Add Task
+                </button>
+
+                <a href="index.html"
+                   class="btn btn-outline-secondary cancel-btn">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>
